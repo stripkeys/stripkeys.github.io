@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Strip Keys</title>
+    <meta
+      name="description"
+      content="Strip Keys, groupe de reprises pop, rock et funk."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Manrope:wght@400;500;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #07050d;
+        --bg-soft: #140f24;
+        --panel: rgba(18, 15, 31, 0.78);
+        --panel-strong: rgba(25, 19, 43, 0.9);
+        --line: rgba(255, 255, 255, 0.12);
+        --text: #f5ecdc;
+        --muted: #c7bda7;
+        --gold: #ffd86a;
+        --gold-deep: #f6b93f;
+        --pink: #ff4fd8;
+        --violet: #7a5cff;
+        --shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+        --radius: 26px;
+        --max: 1180px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top, rgba(122, 92, 255, 0.2), transparent 32%),
+          radial-gradient(circle at 85% 18%, rgba(255, 79, 216, 0.18), transparent 25%),
+          radial-gradient(circle at 20% 80%, rgba(255, 216, 106, 0.14), transparent 24%),
+          linear-gradient(180deg, #0b0814 0%, #09070f 38%, #050409 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 86%);
+        pointer-events: none;
+        opacity: 0.45;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .shell {
+        position: relative;
+        isolation: isolate;
+      }
+
+      .shell::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at center, transparent 52%, rgba(0, 0, 0, 0.2) 100%);
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(18px);
+        background: rgba(7, 5, 13, 0.55);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .topbar-inner,
+      .section,
+      .hero {
+        width: min(calc(100% - 32px), var(--max));
+        margin: 0 auto;
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 0;
+      }
+
+      .brand {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.7rem;
+        letter-spacing: 0.14em;
+        color: var(--gold);
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        font-size: 0.95rem;
+        color: rgba(245, 236, 220, 0.88);
+      }
+
+      .hero {
+        min-height: calc(100svh - 78px);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 24px;
+        padding: 34px 0 40px;
+      }
+
+      .hero-copy {
+        max-width: 860px;
+        padding: 0;
+      }
+
+      h1 {
+        margin: 0;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(5.4rem, 17vw, 11rem);
+        line-height: 0.82;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      h1 span {
+        display: block;
+      }
+
+      .title-outline {
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(255, 243, 200, 0.92);
+        text-shadow: none;
+      }
+
+      .title-solid {
+        color: #fff3c8;
+        text-shadow:
+          0 0 12px rgba(255, 216, 106, 0.35),
+          0 0 36px rgba(255, 216, 106, 0.18);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 168px;
+        padding: 15px 22px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-weight: 800;
+        transition:
+          transform 180ms ease,
+          border-color 180ms ease,
+          background 180ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+        color: #1d1404;
+        box-shadow: 0 18px 50px rgba(246, 185, 63, 0.26);
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .hero-card {
+        overflow: hidden;
+        border-radius: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-card img {
+        width: 100%;
+        height: auto;
+      }
+
+      .section {
+        padding: 86px 0;
+      }
+
+      .section-header {
+        margin-bottom: 30px;
+      }
+
+      .section-kicker {
+        margin: 0 0 10px;
+        font-size: 0.82rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+
+      .section-intro {
+        max-width: 48ch;
+        margin: 14px 0 0;
+        font-size: 1.03rem;
+        line-height: 1.8;
+        color: rgba(245, 236, 220, 0.82);
+      }
+
+      h2 {
+        margin: 0;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2.7rem, 6vw, 4.8rem);
+        line-height: 0.96;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .members {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .member {
+        position: relative;
+        overflow: hidden;
+        min-height: 420px;
+        border-radius: 28px;
+        background: var(--panel-strong);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: var(--shadow);
+      }
+
+      .member img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 280ms ease;
+      }
+
+      .member:hover img {
+        transform: scale(1.04);
+      }
+
+      .member::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 35%, rgba(6, 5, 10, 0.92) 100%);
+      }
+
+      .member-info {
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        bottom: 18px;
+        z-index: 1;
+      }
+
+      .member-name {
+        margin: 0;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .member-role {
+        margin-top: 6px;
+        color: rgba(255, 216, 106, 0.9);
+        text-transform: uppercase;
+        font-size: 0.76rem;
+        letter-spacing: 0.18em;
+      }
+
+      .media-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .media-card {
+        margin: 0;
+      }
+
+      .media-card video {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+      }
+
+      .contact {
+        position: relative;
+        overflow: hidden;
+        padding: 38px;
+        border-radius: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background:
+          linear-gradient(120deg, rgba(255, 216, 106, 0.12), transparent 25%),
+          linear-gradient(180deg, rgba(22, 17, 37, 0.95), rgba(8, 7, 12, 0.95));
+        box-shadow: var(--shadow);
+      }
+
+      .contact::before {
+        content: "";
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        right: -120px;
+        bottom: -120px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(122, 92, 255, 0.28), transparent 68%);
+        pointer-events: none;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .contact p {
+        margin: 0 0 18px;
+        max-width: 52ch;
+        line-height: 1.8;
+        color: rgba(245, 236, 220, 0.76);
+      }
+
+      .contact-card {
+        padding: 22px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .contact-card strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.76rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+
+      .contact-link {
+        font-size: clamp(1.35rem, 3vw, 2rem);
+        font-weight: 800;
+        overflow-wrap: anywhere;
+      }
+
+      footer {
+        width: min(calc(100% - 32px), var(--max));
+        margin: 0 auto;
+        padding: 26px 0 42px;
+        color: rgba(245, 236, 220, 0.52);
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 1100px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .members {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .media-grid {
+          grid-template-columns: 1fr;
+        }
+
+      }
+
+      @media (max-width: 760px) {
+        .topbar-inner {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .nav {
+          gap: 12px 16px;
+        }
+
+        .hero {
+          min-height: calc(100svh - 120px);
+          padding-top: 24px;
+        }
+
+        .members,
+        .media-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-card {
+          border-radius: 24px;
+        }
+
+        .member {
+          min-height: 360px;
+        }
+
+        .contact {
+          padding: 28px 22px;
+        }
+
+        .actions {
+          flex-direction: column;
+        }
+
+        .button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a class="brand" href="#top">Strip Keys</a>
+          <nav class="nav" aria-label="Primary">
+            <a href="#members">Groupe</a>
+            <a href="#gallery">Vidéos</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-visual">
+            <div class="hero-card">
+              <img
+                src="./assets/strip.jpeg"
+                alt="Strip Keys performing live beneath glowing signage"
+              />
+            </div>
+          </div>
+
+          <div class="hero-copy">
+            <h1>
+              <span class="title-outline">Strip</span>
+              <span class="title-solid">Keys</span>
+            </h1>
+            <div class="actions">
+              <a class="button button-primary" href="#contact">Nous contacter</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="members">
+          <div class="section-header">
+            <p class="section-kicker">Pop / rock / funk</p>
+            <h2>Le groupe</h2>
+            <p class="section-intro">
+              Strip Keys, c'est trois amis de lycée rejoints par deux belles
+              rencontres. Ensemble, ils revisitent les classiques pop, rock et
+              funk avec une énergie simple, chaleureuse et faite pour le live.
+            </p>
+          </div>
+
+          <div class="members">
+            <article class="member">
+              <img src="./assets/boris.jpg" alt="Boris with guitar in studio lighting" />
+              <div class="member-info">
+                <p class="member-name">Boris</p>
+                <div class="member-role">Guitar</div>
+              </div>
+            </article>
+            <article class="member">
+              <img src="./assets/kyo.jpg" alt="Kyo with guitar in studio lighting" />
+              <div class="member-info">
+                <p class="member-name">Kyo</p>
+                <div class="member-role">Guitar</div>
+              </div>
+            </article>
+            <article class="member">
+              <img src="./assets/seb.jpg" alt="Seb on keys under pink-purple lighting" />
+              <div class="member-info">
+                <p class="member-name">Seb</p>
+                <div class="member-role">Keys</div>
+              </div>
+            </article>
+            <article class="member">
+              <img src="./assets/sumio.jpg" alt="Sumio at the drum kit in warm light" />
+              <div class="member-info">
+                <p class="member-name">Sumio</p>
+                <div class="member-role">Drums</div>
+              </div>
+            </article>
+            <article class="member">
+              <img src="./assets/vincent.jpg" alt="Vincent with bass in the studio" />
+              <div class="member-info">
+                <p class="member-name">Vincent</p>
+                <div class="member-role">Bass</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="gallery">
+          <div class="section-header">
+            <h2>Vidéos</h2>
+          </div>
+
+          <div class="media-grid">
+            <figure class="media-card">
+              <video
+                src="./assets/starlight.mp4"
+                playsinline
+                controls
+                preload="metadata"
+              ></video>
+            </figure>
+            <figure class="media-card">
+              <video
+                src="./assets/strip.mp4"
+                playsinline
+                controls
+                preload="metadata"
+              ></video>
+            </figure>
+          </div>
+        </section>
+
+        <section class="section" id="contact">
+          <div class="contact">
+            <h2>Contact</h2>
+            <div class="contact-grid">
+              <div class="contact-card">
+                <strong>Email</strong>
+                <a
+                  class="contact-link"
+                  href="mailto:booking@stripkeys.com?subject=Strip%20Keys%20Booking"
+                >
+                  booking@stripkeys.com
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span id="year"></span> Strip Keys
+      </footer>
+    </div>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
